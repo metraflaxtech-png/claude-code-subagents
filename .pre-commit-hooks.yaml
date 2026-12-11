@@ -1,0 +1,7 @@
+- id: claude-code-subagents-lint
+  name: Lint Claude Code subagents
+  description: Validate front matter in .claude/agents/*.md
+  entry: claude-code-subagents lint
+  language: python
+  files: (^|/)\.claude/agents/.*\.md$
+  pass_filenames: true

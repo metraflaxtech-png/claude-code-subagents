@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-code-subagents"
+version = "0.1.0"
+description = "Tested Claude Code subagents (code-reviewer, test-writer, doc-updater, debugger, security-auditor) for .claude/agents/, plus a linter that catches front matter mistakes Claude Code ignores silently."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sangram More" }]
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=5.4"]
+keywords = ["claude-code", "claude-code-subagents", "subagents", "claude", "anthropic", "ai-agents", "ai-coding-agents", "code-review", "linter", "yaml-frontmatter"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/metraflaxtech-png/claude-code-subagents"
+Repository = "https://github.com/metraflaxtech-png/claude-code-subagents"
+Issues = "https://github.com/metraflaxtech-png/claude-code-subagents/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+claude-code-subagents = "claude_code_subagents.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+claude_code_subagents = ["agents/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

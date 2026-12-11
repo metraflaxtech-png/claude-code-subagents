@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: ubuntu-22.04   # ubuntu-latest no longer ships Python 3.9
+            python-version: "3.9"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest
+      - name: Install the subagents into a demo project and lint them
+        shell: bash
+        run: |
+          demo="$RUNNER_TEMP/demo"; mkdir -p "$demo"; cd "$demo"
+          claude-code-subagents list
+          claude-code-subagents init --dry-run
+          test ! -e .claude/agents
+          claude-code-subagents init
+          claude-code-subagents init   # idempotent
+          test "$(ls .claude/agents | wc -l | tr -d ' ')" = 5
+          claude-code-subagents lint --strict
+          claude-code-subagents lint --format github "$GITHUB_WORKSPACE/examples/broken-agents" && exit 1 || echo "broken examples rejected as expected"
+
+  lint-own-agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Lint the bundled subagents (annotations show up on the PR)
+        run: claude-code-subagents lint --strict --format github src/claude_code_subagents/agents
