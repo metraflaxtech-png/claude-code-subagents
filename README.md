@@ -173,6 +173,7 @@ Thanks to everyone who contributes. Your name goes here when your first pull req
 
 ## More from metraflaxtech-png
 
+- [llm-output-extract](https://github.com/metraflaxtech-png/llm-output-extract): extract and validate structured output from LLM replies (Markdown fences, broken JSON, XML/tool-call tags, JSON Schema checks)
 - [claude-code-hooks-starter](https://github.com/metraflaxtech-png/claude-code-hooks-starter): tested Claude Code hooks (protect secrets, auto-format, tests on Stop) with a settings.json generator
 - [mcp-server-test-runner](https://github.com/metraflaxtech-png/mcp-server-test-runner): MCP server that lets AI coding agents discover and run tests and get structured results
 - [mcp-server-git-history](https://github.com/metraflaxtech-png/mcp-server-git-history): MCP server giving AI coding agents read-only git history (log, blame, line history, churn)
